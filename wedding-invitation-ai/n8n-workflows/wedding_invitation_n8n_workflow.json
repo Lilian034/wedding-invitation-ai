@@ -1,0 +1,390 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wedding-invitation-ai",
+        "options": {
+          "noResponseBody": false
+        }
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook觸發器",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [-1600, 400],
+      "webhookId": "wedding-ai-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "design_consultation",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "action-validation",
+      "name": "動作驗證",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-1400, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
+        "key":"AIzaSyDIcAUs4ZZEnBFeqvUmWsW6KPLZo7iGwXk",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"你是專業的婚禮邀請函AI設計師。\\n\\n用戶訊息：{{ $json.message }}\\n\\n用戶基本資料：\\n{{ JSON.stringify($json.formData || {}, null, 2) }}\\n\\n對話歷史：\\n{{ JSON.stringify($json.chatHistory || [], null, 2) }}\\n\\n請根據對話脈絡提供：\\n1. 專業的設計建議和回應\\n2. 如果用戶要求生成圖片，請提供詳細的英文圖片描述prompt（用於Stable Diffusion）\\n3. 如果用戶要求生成請帖內容，請生成正式且感人的邀請函文字\\n\\n回應要自然、專業且有幫助。語調溫馨親切。\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.8,\n    \"maxOutputTokens\": 1200\n  }\n}",
+        "options": {}
+      },
+      "id": "gemini-consultation",
+      "name": "Gemini設計諮詢",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-1200, 300],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "GSyYemCUkGjLFuxv",
+          "name": "Gemini API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "生成圖片|生成請帖|generate|image|設計圖|請帖圖|圖片|生成圖|設計稿",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "check-image-generation",
+      "name": "檢查是否需要生成圖片",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-1000, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-2",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer hf_YOUR_TOKEN_HERE"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": \"wedding invitation card design, {{ $('Webhook觸發器').item.json.message }}, elegant romantic style, beautiful floral elements, soft pastel colors, premium quality, clean professional layout, high resolution, masterpiece, best quality, printable design\",\n  \"parameters\": {\n    \"negative_prompt\": \"text, words, letters, watermark, signature, blurry, low quality, distorted, ugly, dark colors, scary elements, nsfw\",\n    \"num_inference_steps\": 40,\n    \"guidance_scale\": 8.0,\n    \"width\": 512,\n    \"height\": 768\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "huggingface-image-generation",
+      "name": "Hugging Face 圖片生成",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-800, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "發送|email|寄送|傳送|send|郵件",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "check-email-send",
+      "name": "檢查是否需要發送Email",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-1000, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"請生成正式且溫馨的婚禮邀請函內容，基於以下資訊：\\n\\n基本資料：{{ JSON.stringify($('Webhook觸發器').item.json.formData || {}, null, 2) }}\\n\\n用戶需求：{{ $('Webhook觸發器').item.json.message }}\\n\\n請生成包含以下元素的完整邀請函：\\n1. 個人化的問候語\\n2. 新人介紹或愛情故事\\n3. 婚禮詳細資訊（日期、時間、地點）\\n4. 誠摯的邀請話語\\n5. 聯絡方式和回覆資訊\\n\\n語調要真摯感人，約300-500字。格式要適合放在邀請函上。\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.7,\n    \"maxOutputTokens\": 1200\n  }\n}",
+        "options": {}
+      },
+      "id": "generate-invitation-content",
+      "name": "生成邀請函內容",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-800, 350],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "GSyYemCUkGjLFuxv",
+          "name": "Gemini API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "weddingai68@gmail.com",
+        "toEmail": "={{ $('Webhook觸發器').item.json.userEmail }}",
+        "subject": "=您的婚禮邀請函AI設計稿",
+        "message": "=親愛的朋友，\n\n您的婚禮邀請函設計已完成！\n\n{{ $json.invitation_content || '請帖設計方案已準備完成，包含AI生成的設計圖片和邀請函內容。' }}\n\n如有任何修改需求，請隨時與我們聯繫。\n\n祝您婚禮順利！\n\n阿豪設計工作室\nAI 請帖設計師",
+        "options": {}
+      },
+      "id": "send-email",
+      "name": "發送Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [-600, 400],
+      "credentials": {
+        "smtp": {
+          "id": "3db6ijgs4XNOWKWD",
+          "name": "Gmail SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 處理所有回應數據\nconst webhookData = $('Webhook觸發器').item.json;\nconst allInputs = $input.all();\n\n// 找到 Gemini 回應\nconst geminiResponse = allInputs.find(item => \n  item.json && item.json.candidates && item.json.candidates[0]\n);\n\n// 找到圖片數據\nconst imageResponse = allInputs.find(item => \n  item.binary && item.binary.data\n);\n\n// 找到Email回應\nconst emailResponse = allInputs.find(item => \n  item.json && (item.json.messageId || item.json.id)\n);\n\n// 提取 AI 回應內容\nlet aiReply = '';\nlet invitationContent = '';\n\nif (geminiResponse && geminiResponse.json.candidates[0]) {\n  const content = geminiResponse.json.candidates[0].content.parts[0].text;\n  \n  // 判斷是邀請函內容還是一般回應\n  if (content.includes('親愛的') || content.includes('邀請') || content.length > 200) {\n    invitationContent = content;\n    aiReply = '邀請函內容已生成完成！您可以查看內容，如需修改請告訴我。';\n  } else {\n    aiReply = content;\n  }\n}\n\n// 處理圖片數據\nlet imageGenerated = false;\nlet imageBase64 = '';\nlet fileName = '';\n\nif (imageResponse && imageResponse.binary && imageResponse.binary.data) {\n  imageGenerated = true;\n  imageBase64 = `data:image/png;base64,${imageResponse.binary.data.toString('base64')}`;\n  fileName = `wedding_invitation_${Date.now()}.png`;\n}\n\n// 檢查Email發送狀態\nconst emailSent = emailResponse ? true : false;\n\n// 計算總 token 使用量\nlet totalTokens = 0;\nallInputs.forEach(item => {\n  if (item.json && item.json.usageMetadata) {\n    totalTokens += (item.json.usageMetadata.promptTokenCount || 0) + \n                   (item.json.usageMetadata.candidatesTokenCount || 0);\n  }\n});\n\n// 回應格式\nconst response = {\n  chatId: webhookData.chatId || 'default',\n  action: webhookData.action || 'design_consultation',\n  reply: aiReply || '抱歉，AI暫時無法回應，請稍後再試。',\n  invitation_content: invitationContent,\n  image_generated: imageGenerated,\n  image_url: imageBase64,\n  image_filename: fileName,\n  email_sent: emailSent,\n  tokens_used: totalTokens,\n  model_used: 'gemini-1.5-flash + stable-diffusion-2',\n  timestamp: new Date().toISOString()\n};\n\nreturn response;"
+      },
+      "id": "process-response",
+      "name": "處理回應數據",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 400]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "webhook-response",
+      "name": "回應前端",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [-200, 400]
+    }
+  ],
+  "connections": {
+    "Webhook觸發器": {
+      "main": [
+        [
+          {
+            "node": "動作驗證",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "動作驗證": {
+      "main": [
+        [
+          {
+            "node": "Gemini設計諮詢",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "處理回應數據",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini設計諮詢": {
+      "main": [
+        [
+          {
+            "node": "檢查是否需要生成圖片",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "檢查是否需要發送Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "處理回應數據",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "檢查是否需要生成圖片": {
+      "main": [
+        [
+          {
+            "node": "Hugging Face 圖片生成",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "處理回應數據",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "檢查是否需要發送Email": {
+      "main": [
+        [
+          {
+            "node": "生成邀請函內容",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "處理回應數據",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hugging Face 圖片生成": {
+      "main": [
+        [
+          {
+            "node": "處理回應數據",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "生成邀請函內容": {
+      "main": [
+        [
+          {
+            "node": "發送Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "發送Email": {
+      "main": [
+        [
+          {
+            "node": "處理回應數據",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "處理回應數據": {
+      "main": [
+        [
+          {
+            "node": "回應前端",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "wedding-ai-image-only-system"
+  }
+}

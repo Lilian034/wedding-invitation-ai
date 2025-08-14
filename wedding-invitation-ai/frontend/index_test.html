@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全方位婚禮策劃平台</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Noto Sans TC', sans-serif;
+background-color: #f9f5f8;
+}
+
+/* 側邊欄樣式 */
+.sidebar {
+background-color: #f5eef4;
+width: 200px;
+min-height: 100vh;
+position: fixed;
+left: 0;
+top: 0;
+z-index: 100;
+transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+padding: 20px 16px;
+border-bottom: 1px solid #e5e7eb;
+background: linear-gradient(135deg, #fdf2f8, #f3e8ff);
+}
+
+.logo {
+width: 48px;
+height: 48px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 8px rgba(236, 72, 153, 0.3);
+margin-bottom: 12px;
+background: white;
+}
+
+.logo i {
+font-size: 24px;
+color: #e83e8c;
+}
+
+.brand-info h1 {
+font-size: 16px;
+font-weight: 700;
+color: #1f2937;
+margin: 0 0 4px 0;
+}
+
+.brand-info p {
+font-size: 12px;
+color: #6b7280;
+margin: 0;
+}
+
+.main-content {
+margin-left: 200px;
+padding: 20px;
+min-height: 100vh;
+}
+
+.nav-item {
+padding: 12px 20px;
+display: flex;
+align-items: center;
+color: #666;
+transition: all 0.3s;
+cursor: pointer;
+text-decoration: none;
+border-left: 3px solid transparent;
+}
+
+.nav-item:hover, .nav-item.active {
+background-color: #f0e6ef;
+color: #e83e8c;
+border-left-color: #e83e8c;
+}
+
+.nav-item i {
+margin-right: 10px;
+width: 20px;
+text-align: center;
+}
+
+.section-title {
+font-size: 1.5rem;
+color: #333;
+margin-bottom: 20px;
+padding-bottom: 10px;
+border-bottom: 2px solid #fce4ec;
+}
+
+.card {
+background: white;
+border-radius: 8px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+overflow: hidden;
+transition: transform 0.3s;
+}
+
+.card:hover {
+transform: translateY(-5px);
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], input[type="time"], textarea, select {
+width: 100%;
+padding: 10px 15px;
+border: 1px solid #e0e0e0;
+border-radius: 8px;
+font-size: 14px;
+transition: all 0.3s;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="number"]:focus, input[type="date"]:focus, input[type="time"]:focus, textarea:focus, select:focus {
+border-color: #e83e8c;
+outline: none;
+box-shadow: 0 0 0 3px rgba(232, 62, 140, 0.1);
+}
+
+.btn {
+padding: 10px 20px;
+border-radius: 8px;
+font-weight: 500;
+transition: all 0.3s;
+cursor: pointer;
+white-space: nowrap;
+border: none;
+}
+
+.btn-primary {
+background-color: #e83e8c;
+color: white;
+}
+
+.btn-primary:hover {
+background-color: #d81b7a;
+}
+
+.btn-outline {
+border: 1px solid #e83e8c;
+color: #e83e8c;
+background-color: transparent;
+}
+
+.btn-outline:hover {
+background-color: #fce4ec;
+}
+
+.tab-pane {
+display: none;
+}
+
+.tab-pane.active {
+display: block;
+}
+
+.feature-box {
+text-align: center;
+padding: 30px 20px;
+background-color: white;
+border-radius: 8px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+margin-bottom: 30px;
+transition: transform 0.3s;
+}
+
+.feature-box:hover {
+transform: translateY(-5px);
+}
+
+.feature-icon {
+width: 70px;
+height: 70px;
+background-color: #fce4ec;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 20px;
+color: #e83e8c;
+font-size: 30px;
+}
+
+.feature-box h4 {
+color: #333;
+margin-bottom: 10px;
+}
+
+.feature-box p {
+color: #666;
+font-size: 14px;
+}
+
+/* 聊天界面樣式 */
+.chat-container {
+max-height: 400px;
+overflow-y: auto;
+padding: 20px;
+background: #f8f9fa;
+border-radius: 8px;
+}
+
+.chat-message {
+margin-bottom: 16px;
+padding: 16px;
+border-radius: 12px;
+}
+
+.chat-message.user {
+background: #f0f9ff;
+border-left: 4px solid #0ea5e9;
+margin-left: 20%;
+}
+
+.chat-message.ai {
+background: #fdf2f8;
+border-left: 4px solid #ec4899;
+margin-right: 20%;
+}
+
+.message-content {
+white-space: pre-wrap;
+line-height: 1.6;
+}
+
+.loading-dots::after {
+content: '';
+animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+0%, 20% { content: ''; }
+40% { content: '.'; }
+60% { content: '..'; }
+80%, 100% { content: '...'; }
+}
+
+.notification {
+position: fixed;
+top: 20px;
+right: 20px;
+z-index: 1000;
+padding: 12px 16px;
+border-radius: 8px;
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+animation: slideIn 0.3s ease-out;
+}
+
+.notification-success {
+background: #dcfce7;
+color: #166534;
+border-left: 4px solid #22c55e;
+}
+
+.notification-info {
+background: #dbeafe;
+color: #1e40af;
+border-left: 4px solid #3b82f6;
+}
+
+.notification-warning {
+background: #fef3c7;
+color: #92400e;
+border-left: 4px solid #f59e0b;
+}
+
+.notification-error {
+background: #fef2f2;
+color: #dc2626;
+border-left: 4px solid #ef4444;
+}
+
+@keyframes slideIn {
+from { transform: translateX(100%); opacity: 0; }
+to { transform: translateX(0); opacity: 1; }
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+.sidebar {
+transform: translateX(-100%);
+}
+
+.sidebar.mobile-open {
+transform: translateX(0);
+}
+
+.main-content {
+margin-left: 0;
+}
+
+.mobile-menu-toggle {
+display: block;
+position: fixed;
+top: 20px;
+left: 20px;
+z-index: 200;
+padding: 8px;
+background: white;
+border: 1px solid #e5e7eb;
+border-radius: 8px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+}
+
+@media (min-width: 769px) {
+.mobile-menu-toggle {
+display: none;
+}
+}
+
+/* 預算表格樣式 */
+.budget-table {
+width: 100%;
+border-collapse: collapse;
+}
+
+.budget-table th {
+background-color: rgba(232, 62, 140, 0.1);
+padding: 12px;
+text-align: left;
+font-weight: 600;
+border-bottom: 1px solid #e5e7eb;
+}
+
+.budget-table td {
+padding: 12px;
+border-bottom: 1px solid #e5e7eb;
+}
+
+.status-indicator {
+padding: 8px 12px;
+border-radius: 6px;
+font-size: 14px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.status-indicator.connected {
+background: #dcfce7;
+color: #166534;
+}
+
+.status-indicator.error {
+background: #fef2f2;
+color: #dc2626;
+}
+
+/* Tab 按鈕樣式（取自 2.html） */
+.tab-button {
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: #f5eef4;
+  color: #666;
+}
+.tab-button.active {
+  background-color: #e83e8c;
+  color: white;
+}
+
+/* 服務項目列表 */
+.service-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.service-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #fce4ec;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  color: #e83e8c;
+}
+
+/* 日期選擇器 */
+.date-picker {
+  position: relative;
+}
+.date-picker input {
+  padding-right: 40px;
+}
+.date-picker i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+/* 團隊成員卡片 */
+.team-member {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.team-member img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 5px solid #fce4ec;
+}
+.team-member h4 {
+  color: #333;
+  margin-bottom: 5px;
+}
+.team-member p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* 圖廊項目 */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  padding: 20px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* 價格方案卡片 */
+.price-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 30px;
+  text-align: center;
+  transition: transform 0.3s;
+  height: 100%;
+}
+.price-card:hover {
+  transform: translateY(-5px);
+}
+.price-card h3 {
+  color: #e83e8c;
+  margin-bottom: 10px;
+}
+.price-card .price {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+.price-card ul {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.price-card ul li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+.price-card ul li i {
+  color: #e83e8c;
+  margin-right: 10px;
+}
+
+/* 產品卡片 */
+.product-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.product-card .content {
+  padding: 20px;
+}
+.product-card h4 {
+  color: #333;
+  margin-bottom: 10px;
+}
+.product-card .price {
+  color: #e83e8c;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+.product-card .description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+</style>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#e83e8c',secondary:'#6c757d'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+</head>
+<body>
+<!-- 手機版選單切換按鈕 -->
+<button id="mobileMenuToggle" class="mobile-menu-toggle">
+<i class="ri-menu-line text-xl"></i>
+</button>
+
+<div class="flex">
+<!-- 側邊欄 -->
+<div class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<div class="logo">
+<i class="ri-heart-3-fill"></i>
+</div>
+<div class="brand-info">
+<h1>囍相逢</h1>
+<p>全方位婚禮策劃平台</p>
+</div>
+</div>
+
+<nav class="mt-6 flex flex-col h-full">
+<div class="flex-1">
+<a href="#" class="nav-item active" data-tab="consultation">
+<i class="ri-calendar-line"></i>
+<span>預約諮詢</span>
+</a>
+<a href="#" class="nav-item" data-tab="wedding-planning">
+<i class="ri-heart-line"></i>
+<span>婚禮策劃</span>
+</a>
+<a href="#" class="nav-item" data-tab="photography">
+<i class="ri-camera-line"></i>
+<span>攝影團隊</span>
+</a>
+<a href="#" class="nav-item" data-tab="decoration">
+<i class="ri-magic-line"></i>
+<span>婚佈小幫手</span>
+</a>
+<a href="#" class="nav-item" data-tab="fashion">
+<i class="ri-t-shirt-line"></i>
+<span>幸福穿搭指南</span>
+</a>
+<a href="#" class="nav-item" data-tab="invitation">
+<i class="ri-mail-send-line"></i>
+<span>AI喜帖通</span>
+</a>
+<a href="#" class="nav-item" data-tab="budget">
+<i class="ri-money-dollar-circle-line"></i>
+<span>AI婚禮預算助手</span>
+</a>
+</div>
+<div class="mt-auto">
+<a href="#" class="nav-item" data-tab="about">
+<i class="ri-information-line"></i>
+<span>關於我們</span>
+</a>
+<div id="connectionStatus" class="status-indicator error mt-2 mx-4">
+<i class="ri-wifi-line"></i>
+<span>系統已連線</span>
+</div>
+</div>
+</nav>
+</div>
+
+<!-- 主要內容區 -->
+<div class="main-content w-full">
+<div class="container mx-auto">
+<!-- 頁籤切換 -->
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-2xl font-semibold" id="pageTitle">預約諮詢</h2>
+<button class="btn btn-primary" id="demoModeButton">
+<i class="ri-eye-line mr-1"></i> 展示模式
+</button>
+</div>
+
+<!-- 預約諮詢頁面 -->
+<div id="consultation" class="tab-pane">
+<div class="bg-white rounded-lg p-6 shadow-sm mb-8">
+<h3 class="text-xl font-semibold mb-4 text-primary">預約專業婚禮諮詢</h3>
+<p class="text-gray-600 mb-6">讓我們的專業婚禮顧問為您量身打造完美的婚禮計劃，填寫以下表單預約一對一諮詢服務。</p>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-gray-700 mb-2">新人姓名 *</label>
+<input type="text" placeholder="請輸入您的姓名" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">聯絡電話 *</label>
+<input type="tel" placeholder="請輸入您的聯絡電話" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">電子郵件 *</label>
+<input type="email" placeholder="請輸入您的電子郵件" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">預計婚期</label>
+<div class="date-picker">
+<input type="text" placeholder="請選擇日期" class="border-none bg-gray-50 rounded">
+<i class="ri-calendar-line"></i>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-gray-700 mb-2">諮詢主題 *</label>
+<div class="relative">
+<select class="border-none bg-gray-50 rounded appearance-none pr-8">
+<option value="">請選擇諮詢主題</option>
+<option value="wedding-planning">婚禮整體規劃</option>
+<option value="venue">場地選擇</option>
+<option value="photography">婚紗攝影</option>
+<option value="decoration">婚禮佈置</option>
+<option value="dress">禮服挑選</option>
+</select>
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+<i class="ri-arrow-down-s-line"></i>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-gray-700 mb-2">諮詢需求描述</label>
+<textarea rows="4" placeholder="請描述您的婚禮需求和想法..." class="border-none bg-gray-50 rounded"></textarea>
+</div>
+<div class="md:col-span-2 text-center mt-4">
+<button type="submit" class="btn btn-primary !rounded-button px-8">
+<i class="ri-send-plane-fill mr-1"></i> 提交預約
+</button>
+</div>
+</form>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-user-heart-line"></i>
+</div>
+<h4 class="text-lg font-semibold">專業一對一諮詢</h4>
+<p>由經驗豐富的婚禮顧問為您提供個人化的專業建議，解答所有婚禮疑問。</p>
+</div>
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-calendar-check-line"></i>
+</div>
+<h4 class="text-lg font-semibold">彈性預約時間</h4>
+<p>提供線上或實體諮詢選擇，週一至週日均可預約，完全配合您的時間安排。</p>
+</div>
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-file-list-3-line"></i>
+</div>
+<h4 class="text-lg font-semibold">免費婚禮企劃書</h4>
+<p>諮詢後獲得專屬婚禮企劃書，包含時間規劃、預算分配和供應商推薦。</p>
+</div>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">常見問題</h3>
+<div class="space-y-4">
+<div>
+<h4 class="font-medium text-primary mb-2">諮詢需要支付費用嗎？</h4>
+<p class="text-gray-600">首次諮詢完全免費，無任何隱藏費用。若後續選擇我們的服務，諮詢費將全額抵扣服務費用。</p>
+</div>
+<div>
+<h4 class="font-medium text-primary mb-2">諮詢大約需要多長時間？</h4>
+<p class="text-gray-600">一般諮詢時間約為60-90分鐘，我們會根據您的需求進行深入討論。</p>
+</div>
+<div>
+<h4 class="font-medium text-primary mb-2">可以攜帶家人一起參加諮詢嗎？</h4>
+<p class="text-gray-600">當然可以！我們鼓勵準新人攜帶重要家人一同參與，共同討論婚禮規劃。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 婚禮策劃頁面 -->
+<div id="wedding-planning" class="tab-pane">
+<div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-lg p-8 mb-8 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-2xl font-semibold mb-3">專業婚禮策劃服務</h3>
+<p class="text-gray-700 mb-6 max-w-2xl">我們提供全方位的婚禮策劃服務，從主題設計、場地選擇到細節執行，為您打造獨一無二的完美婚禮。</p>
+<button class="btn btn-primary !rounded-button">
+<i class="ri-heart-fill mr-1"></i> 立即諮詢
+</button>
+</div>
+<div class="absolute right-0 bottom-0 w-1/3 h-full opacity-20">
+<div class="w-full h-full flex items-center justify-center">
+<i class="ri-heart-3-fill text-primary" style="font-size: 200px;"></i>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="card p-6">
+<div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4">
+<i class="ri-heart-3-line text-primary text-xl"></i>
+</div>
+<h4 class="text-lg font-semibold mb-2">浪漫主題婚禮</h4>
+<p class="text-gray-600 mb-4">以粉色和白色為基調，搭配柔和燈光和鮮花裝飾，營造浪漫夢幻的婚禮氛圍。</p>
+<a href="#" class="text-primary font-medium flex items-center">
+查看案例 <i class="ri-arrow-right-line ml-1"></i>
+</a>
+</div>
+<div class="card p-6">
+<div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+<i class="ri-ship-line text-blue-500 text-xl"></i>
+</div>
+<h4 class="text-lg font-semibold mb-2">海洋風情婚禮</h4>
+<p class="text-gray-600 mb-4">以藍色和白色為主色調，結合貝殼、珊瑚等海洋元素，打造清新自然的海邊婚禮。</p>
+<a href="#" class="text-primary font-medium flex items-center">
+查看案例 <i class="ri-arrow-right-line ml-1"></i>
+</a>
+</div>
+<div class="card p-6">
+<div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+<i class="ri-plant-line text-green-500 text-xl"></i>
+</div>
+<h4 class="text-lg font-semibold mb-2">森林系婚禮</h4>
+<p class="text-gray-600 mb-4">以綠色植物為主題，搭配木質元素和自然光線，創造溫馨自然的森林婚禮體驗。</p>
+<a href="#" class="text-primary font-medium flex items-center">
+查看案例 <i class="ri-arrow-right-line ml-1"></i>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="price-card">
+<h3 class="text-xl font-semibold">基礎方案</h3>
+<div class="price">NT$ 68,000</div>
+<ul class="mb-6">
+<li><i class="ri-check-line"></i> 婚禮當日8小時統籌服務</li>
+<li><i class="ri-check-line"></i> 婚禮流程規劃與執行</li>
+<li><i class="ri-check-line"></i> 婚禮前3次溝通會議</li>
+<li><i class="ri-check-line"></i> 基本場地佈置建議</li>
+<li><i class="ri-check-line"></i> 供應商推薦與協調</li>
+</ul>
+<button class="btn btn-outline !rounded-button w-full">
+了解詳情
+</button>
+</div>
+<div class="price-card relative">
+<div class="absolute top-0 right-0 bg-primary text-white px-3 py-1 text-sm rounded-bl-lg">熱門選擇</div>
+<h3 class="text-xl font-semibold">精緻方案</h3>
+<div class="price">NT$ 128,000</div>
+<ul class="mb-6">
+<li><i class="ri-check-line"></i> 婚禮前後共12小時統籌服務</li>
+<li><i class="ri-check-line"></i> 完整婚禮流程設計與執行</li>
+<li><i class="ri-check-line"></i> 婚禮前5次溝通會議</li>
+<li><i class="ri-check-line"></i> 精緻場地佈置與設計</li>
+<li><i class="ri-check-line"></i> 優質供應商推薦與協調</li>
+<li><i class="ri-check-line"></i> 婚禮小物設計與製作</li>
+<li><i class="ri-check-line"></i> 婚禮當日2位助理</li>
+</ul>
+<button class="btn btn-primary !rounded-button w-full">
+立即諮詢
+</button>
+</div>
+<div class="price-card">
+<h3 class="text-xl font-semibold">豪華方案</h3>
+<div class="price">NT$ 228,000</div>
+<ul class="mb-6">
+<li><i class="ri-check-line"></i> 婚前籌備至蜜月全程服務</li>
+<li><i class="ri-check-line"></i> 獨家婚禮主題設計</li>
+<li><i class="ri-check-line"></i> 無限次溝通會議</li>
+<li><i class="ri-check-line"></i> 豪華場地佈置與設計</li>
+<li><i class="ri-check-line"></i> 頂級供應商推薦與協調</li>
+<li><i class="ri-check-line"></i> 客製化婚禮小物設計</li>
+<li><i class="ri-check-line"></i> 婚禮當日4位助理</li>
+<li><i class="ri-check-line"></i> 婚紗照拍攝指導</li>
+<li><i class="ri-check-line"></i> 蜜月旅行規劃</li>
+</ul>
+<button class="btn btn-outline !rounded-button w-full">
+了解詳情
+</button>
+</div>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">婚禮籌備流程</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<span class="text-primary font-bold text-xl">1</span>
+</div>
+<h4 class="font-medium mb-2">需求諮詢</h4>
+<p class="text-gray-600 text-sm">了解新人需求與預算，確定婚禮風格與主題</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<span class="text-primary font-bold text-xl">2</span>
+</div>
+<h4 class="font-medium mb-2">方案規劃</h4>
+<p class="text-gray-600 text-sm">制定詳細婚禮計劃，包括場地、時間、流程安排</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<span class="text-primary font-bold text-xl">3</span>
+</div>
+<h4 class="font-medium mb-2">籌備執行</h4>
+<p class="text-gray-600 text-sm">協調各供應商，監督婚禮籌備進度，解決問題</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<span class="text-primary font-bold text-xl">4</span>
+</div>
+<h4 class="font-medium mb-2">婚禮當日</h4>
+<p class="text-gray-600 text-sm">全程統籌協調，確保婚禮順利進行，處理突發狀況</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 攝影團隊頁面 -->
+<div id="photography" class="tab-pane">
+<div class="bg-white rounded-lg overflow-hidden shadow-sm mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 flex flex-col justify-center">
+<h3 class="text-2xl font-semibold mb-4">專業婚禮攝影團隊</h3>
+<p class="text-gray-600 mb-6">我們的攝影師團隊擁有豐富的婚禮拍攝經驗，專注於捕捉每個珍貴瞬間，為您留下永恆回憶。無論是婚紗照、婚禮紀錄還是婚禮影片，我們都能為您提供頂級服務。</p>
+<div class="flex space-x-4">
+<button class="btn btn-primary !rounded-button">
+<i class="ri-camera-line mr-1"></i> 預約拍攝
+</button>
+<button class="btn btn-outline !rounded-button">
+查看作品集
+</button>
+</div>
+</div>
+<div class="bg-gray-100 h-80 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=professional%20wedding%20photography%20team%2C%20camera%20equipment%2C%20wedding%20photographers%20in%20studio%2C%20soft%20lighting%2C%20professional%20atmosphere%2C%20high%20quality%20photography%20equipment&width=600&height=400&seq=photo1&orientation=landscape" alt="攝影團隊" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xl font-semibold mb-6">攝影服務項目</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="card overflow-hidden">
+<div class="h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=beautiful%20wedding%20photography%2C%20couple%20in%20wedding%20dress%20and%20suit%2C%20romantic%20outdoor%20setting%2C%20professional%20wedding%20photoshoot%2C%20soft%20natural%20lighting%2C%20dreamy%20atmosphere&width=400&height=300&seq=photo2&orientation=landscape" alt="婚紗攝影" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">婚紗攝影</h4>
+<p class="text-gray-600 mb-4">提供室內外多場景拍攝，專業造型團隊，捕捉最美的新人形象。</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-medium">NT$ 28,000 起</span>
+<a href="#" class="text-gray-500 hover:text-primary">
+<i class="ri-arrow-right-line"></i>
+</a>
+</div>
+</div>
+</div>
+<div class="card overflow-hidden">
+<div class="h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=wedding%20ceremony%20photography%2C%20emotional%20moments%2C%20professional%20photographer%20capturing%20wedding%20ceremony%2C%20guests%20and%20decorations%2C%20candid%20wedding%20photography&width=400&height=300&seq=photo3&orientation=landscape" alt="婚禮紀錄" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">婚禮紀錄</h4>
+<p class="text-gray-600 mb-4">專業攝影師全程跟拍，捕捉婚禮中的感動瞬間與細節。</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-medium">NT$ 22,000 起</span>
+<a href="#" class="text-gray-500 hover:text-primary">
+<i class="ri-arrow-right-line"></i>
+</a>
+</div>
+</div>
+</div>
+<div class="card overflow-hidden">
+<div class="h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=wedding%20videography%2C%20professional%20video%20equipment%2C%20wedding%20filmmaker%2C%20cinematic%20wedding%20video%20production%2C%20high%20quality%20wedding%20video%20recording&width=400&height=300&seq=photo4&orientation=landscape" alt="婚禮影片" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">婚禮影片</h4>
+<p class="text-gray-600 mb-4">電影級婚禮影片製作，記錄完整婚禮過程，製作精美MV。</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-medium">NT$ 35,000 起</span>
+<a href="#" class="text-gray-500 hover:text-primary">
+<i class="ri-arrow-right-line"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xl font-semibold mb-6">攝影作品集</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=romantic%20wedding%20photography%2C%20couple%20portrait%2C%20elegant%20wedding%20dress%2C%20beautiful%20composition%2C%20professional%20wedding%20photo&width=300&height=300&seq=photo5&orientation=squarish" alt="婚紗照1">
+<div class="gallery-overlay">
+<h5 class="font-medium">浪漫海邊婚紗</h5>
+</div>
+</div>
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=elegant%20wedding%20ceremony%20photography%2C%20wedding%20venue%20decoration%2C%20emotional%20ceremony%20moment%2C%20professional%20wedding%20photo&width=300&height=300&seq=photo6&orientation=squarish" alt="婚禮照2">
+<div class="gallery-overlay">
+<h5 class="font-medium">典雅教堂婚禮</h5>
+</div>
+</div>
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=candid%20wedding%20photography%2C%20emotional%20wedding%20moment%2C%20bride%20and%20groom%2C%20natural%20wedding%20photography%2C%20authentic%20moment&width=300&height=300&seq=photo7&orientation=squarish" alt="婚禮照3">
+<div class="gallery-overlay">
+<h5 class="font-medium">感動瞬間捕捉</h5>
+</div>
+</div>
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=creative%20wedding%20photography%2C%20artistic%20wedding%20photo%2C%20unique%20composition%2C%20professional%20wedding%20photography%2C%20stylish%20wedding%20portrait&width=300&height=300&seq=photo8&orientation=squarish" alt="婚紗照4">
+<div class="gallery-overlay">
+<h5 class="font-medium">創意藝術婚照</h5>
+</div>
+</div>
+</div>
+<div class="text-center mt-6">
+<button class="btn btn-outline !rounded-button">
+查看更多作品
+</button>
+</div>
+</div>
+</div>
+<!-- 婚佈小幫手頁面 -->
+<div id="decoration" class="tab-pane">
+<div class="bg-white rounded-lg overflow-hidden shadow-sm mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 flex flex-col justify-center">
+<h3 class="text-2xl font-semibold mb-4">專業婚禮佈置服務</h3>
+<p class="text-gray-600 mb-6">AI能夠根據您的喜好和婚禮主題，打造獨特而美麗的婚禮場景。從花藝設計、燈光布置到細節裝飾，我們都能為您提供一站式服務。</p>
+<div class="flex space-x-4">
+<button class="btn btn-primary !rounded-button">
+<i class="ri-magic-line mr-1"></i> 預約諮詢
+</button>
+<button class="btn btn-outline !rounded-button">
+查看作品集
+</button>
+</div>
+</div>
+<div class="bg-gray-100 h-80 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=elegant%20wedding%20decoration%2C%20beautiful%20floral%20arrangements%2C%20wedding%20venue%20setup%2C%20romantic%20atmosphere%2C%20professional%20wedding%20decoration%20with%20soft%20lighting%20and%20flowers&width=600&height=400&seq=photo13&orientation=landscape" alt="婚禮佈置" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xl font-semibold mb-6">婚禮佈置風格</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="card overflow-hidden">
+<div class="h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=romantic%20wedding%20decoration%2C%20pink%20and%20white%20theme%2C%20elegant%20floral%20arrangements%2C%20soft%20lighting%2C%20dreamy%20wedding%20setup&width=400&height=300&seq=photo14&orientation=landscape" alt="浪漫風格" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">浪漫風格</h4>
+<p class="text-gray-600 mb-4">以粉色和白色為主調，搭配大量鮮花和柔和燈光，營造夢幻浪漫氛圍。</p>
+<a href="#" class="text-primary font-medium flex items-center">
+查看案例 <i class="ri-arrow-right-line ml-1"></i>
+</a>
+</div>
+</div>
+<div class="card overflow-hidden">
+<div class="h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=rustic%20wedding%20decoration%2C%20wooden%20elements%2C%20greenery%2C%20natural%20materials%2C%20warm%20lighting%2C%20countryside%20wedding%20setup&width=400&height=300&seq=photo15&orientation=landscape" alt="田園風格" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">田園風格</h4>
+<p class="text-gray-600 mb-4">使用木質元素、綠植和自然材料，打造溫馨自然的鄉村婚禮氛圍。</p>
+<a href="#" class="text-primary font-medium flex items-center">
+查看案例 <i class="ri-arrow-right-line ml-1"></i>
+</a>
+</div>
+</div>
+<div class="card overflow-hidden">
+<div class="h-60 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=modern%20minimalist%20wedding%20decoration%2C%20clean%20lines%2C%20white%20and%20gold%20theme%2C%20elegant%20simple%20design%2C%20contemporary%20wedding%20setup&width=400&height=300&seq=photo16&orientation=landscape" alt="現代簡約風格" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h4 class="text-lg font-semibold mb-2">現代簡約風格</h4>
+<p class="text-gray-600 mb-4">簡潔線條設計，白色和金色為主色調，呈現高雅現代的婚禮空間。</p>
+<a href="#" class="text-primary font-medium flex items-center">
+查看案例 <i class="ri-arrow-right-line ml-1"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xl font-semibold mb-6">婚禮佈置服務項目</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-start">
+<div class="service-icon">
+<i class="ri-flower-line"></i>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-2">花藝設計</h4>
+<p class="text-gray-600">專業花藝師根據婚禮主題設計獨特花藝，包括新娘捧花、胸花、桌花、拱門花藝等。</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-start">
+<div class="service-icon">
+<i class="ri-layout-line"></i>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-2">場地佈置</h4>
+<p class="text-gray-600">根據場地特點進行整體規劃設計，包括主舞台、背景牆、走道、接待區等佈置。</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-start">
+<div class="service-icon">
+<i class="ri-table-line"></i>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-2">桌面設計</h4>
+<p class="text-gray-600">精心設計餐桌佈置，包括桌布、餐具、裝飾品等，打造精緻用餐環境。</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex items-start">
+<div class="service-icon">
+<i class="ri-lightbulb-line"></i>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-2">燈光設計</h4>
+<p class="text-gray-600">專業燈光設計，營造不同場景氛圍，提升整體婚禮視覺效果。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm mb-8">
+<h3 class="text-xl font-semibold mb-6">婚禮道具租借</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<i class="ri-door-line text-primary text-xl"></i>
+</div>
+<h4 class="font-medium mb-1">婚禮拱門</h4>
+<p class="text-gray-600 text-sm">NT$ 8,000 起</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<i class="ri-gift-line text-primary text-xl"></i>
+</div>
+<h4 class="font-medium mb-1">禮物桌</h4>
+<p class="text-gray-600 text-sm">NT$ 5,000 起</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<i class="ri-road-map-line text-primary text-xl"></i>
+</div>
+<h4 class="font-medium mb-1">指示牌</h4>
+<p class="text-gray-600 text-sm">NT$ 3,000 起</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+<i class="ri-projector-line text-primary text-xl"></i>
+</div>
+<h4 class="font-medium mb-1">投影設備</h4>
+<p class="text-gray-600 text-sm">NT$ 6,000 起</p>
+</div>
+</div>
+<div class="text-center mt-6">
+<button class="btn btn-outline !rounded-button">
+查看完整道具清單
+</button>
+</div>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">預約婚禮佈置諮詢</h3>
+<p class="text-gray-600 mb-6">填寫以下表單，我們的婚佈專家將與您聯繫，為您提供專業的婚禮佈置建議。</p>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-gray-700 mb-2">姓名 *</label>
+<input type="text" placeholder="請輸入您的姓名" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">聯絡電話 *</label>
+<input type="tel" placeholder="請輸入您的聯絡電話" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮日期 *</label>
+<div class="date-picker">
+<input type="text" placeholder="請選擇日期" class="border-none bg-gray-50 rounded">
+<i class="ri-calendar-line"></i>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮地點 *</label>
+<input type="text" placeholder="請輸入婚禮地點" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">預算範圍</label>
+<div class="relative">
+<select class="border-none bg-gray-50 rounded appearance-none pr-8">
+<option value="">請選擇預算範圍</option>
+<option value="50000-100000">NT$ 50,000 - 100,000</option>
+<option value="100000-150000">NT$ 100,000 - 150,000</option>
+<option value="150000-200000">NT$ 150,000 - 200,000</option>
+<option value="200000+">NT$ 200,000 以上</option>
+</select>
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+<i class="ri-arrow-down-s-line"></i>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2">偏好風格</label>
+<div class="relative">
+<select class="border-none bg-gray-50 rounded appearance-none pr-8">
+<option value="">請選擇偏好風格</option>
+<option value="romantic">浪漫風格</option>
+<option value="rustic">田園風格</option>
+<option value="modern">現代簡約風格</option>
+<option value="vintage">復古風格</option>
+<option value="other">其他</option>
+</select>
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+<i class="ri-arrow-down-s-line"></i>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-gray-700 mb-2">需求描述</label>
+<textarea rows="4" placeholder="請描述您對婚禮佈置的想法和需求..." class="border-none bg-gray-50 rounded"></textarea>
+</div>
+<div class="md:col-span-2 text-center mt-4">
+<button type="submit" class="btn btn-primary !rounded-button px-8">
+<i class="ri-send-plane-fill mr-1"></i> 提交預約
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- 幸福穿搭指南頁面 -->
+<div id="fashion" class="tab-pane">
+<div class="bg-white rounded-lg overflow-hidden shadow-sm mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 flex flex-col justify-center">
+<h3 class="text-2xl font-semibold mb-4">幸福婚禮穿搭指南</h3>
+<p class="text-gray-600 mb-6">我們提供專業的婚禮穿搭建議，從新娘禮服、新郎西裝到伴娘伴郎服裝，為您打造完美婚禮造型。我們的造型顧問將根據您的身形、膚色和婚禮風格，推薦最適合您的穿搭方案。</p>
+<div class="flex space-x-4">
+<button class="btn btn-primary !rounded-button">
+<i class="ri-t-shirt-line mr-1"></i> 預約造型諮詢
+</button>
+<button class="btn btn-outline !rounded-button">
+查看穿搭案例
+</button>
+</div>
+</div>
+<div class="bg-gray-100 h-80 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=wedding%20dress%20collection%2C%20bridal%20salon%2C%20elegant%20wedding%20gowns%20display%2C%20wedding%20fashion%2C%20luxury%20bridal%20boutique&width=600&height=400&seq=photo17&orientation=landscape" alt="婚禮穿搭" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+<div class="mb-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-semibold">婚禮穿搭分類</h3>
+<div class="flex space-x-2">
+<button class="tab-button active px-4 py-1">新娘禮服</button>
+<button class="tab-button px-4 py-1">新郎西裝</button>
+<button class="tab-button px-4 py-1">伴娘服</button>
+<button class="tab-button px-4 py-1">捧花設計</button>
+<button class="tab-button px-4 py-1">配飾</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=elegant%20white%20wedding%20dress%2C%20A-line%20silhouette%2C%20lace%20details%2C%20simple%20elegant%20design%2C%20on%20mannequin%2C%20professional%20product%20photography&width=300&height=300&seq=photo18&orientation=squarish" alt="經典A字型婚紗">
+<div class="content">
+<h4 class="font-medium">經典A字型婚紗</h4>
+<p class="price">NT$ 35,000</p>
+<p class="description">優雅A字剪裁，蕾絲細節點綴，適合各種身形，展現新娘優雅氣質。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+預約試穿
+</button>
+</div>
+</div>
+<!-- 新增捧花推薦部分 -->
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=elegant%20wedding%20bouquet%2C%20white%20and%20pink%20roses%2C%20peonies%2C%20fresh%20flowers%2C%20romantic%20bridal%20bouquet%2C%20professional%20floral%20photography%2C%20light%20background&width=300&height=300&seq=photo27&orientation=squarish" alt="浪漫玫瑰捧花">
+<div class="content">
+<h4 class="font-medium">浪漫玫瑰捧花</h4>
+<p class="price">NT$ 8,800</p>
+<p class="description">精選白粉玫瑰與牡丹花搭配，搭配珍珠裝飾，展現浪漫優雅的新娘風采。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+立即預訂
+</button>
+</div>
+</div>
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=rustic%20wedding%20bouquet%2C%20wildflowers%2C%20garden%20roses%2C%20eucalyptus%2C%20natural%20style%20bridal%20bouquet%2C%20professional%20floral%20photography%2C%20light%20background&width=300&height=300&seq=photo28&orientation=squarish" alt="森林系捧花">
+<div class="content">
+<h4 class="font-medium">森林系捧花</h4>
+<p class="price">NT$ 7,500</p>
+<p class="description">融合野花與玫瑰，搭配尤加利葉，打造自然清新的森林風格。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+立即預訂
+</button>
+</div>
+</div>
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=modern%20minimalist%20wedding%20bouquet%2C%20calla%20lilies%2C%20orchids%2C%20clean%20design%2C%20elegant%20bridal%20bouquet%2C%20professional%20floral%20photography%2C%20light%20background&width=300&height=300&seq=photo29&orientation=squarish" alt="現代簡約捧花">
+<div class="content">
+<h4 class="font-medium">現代簡約捧花</h4>
+<p class="price">NT$ 6,800</p>
+<p class="description">馬蹄蘭與蘭花的簡約組合，突顯現代感與優雅氣質。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+立即預訂
+</button>
+</div>
+</div>
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=mermaid%20wedding%20dress%2C%20fitted%20silhouette%2C%20elegant%20design%2C%20lace%20details%2C%20on%20mannequin%2C%20professional%20product%20photography&width=300&height=300&seq=photo19&orientation=squarish" alt="魚尾型婚紗">
+<div class="content">
+<h4 class="font-medium">魚尾型婚紗</h4>
+<p class="price">NT$ 42,000</p>
+<p class="description">貼身剪裁，展現迷人曲線，下擺如魚尾般優雅展開，適合凸顯身材。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+預約試穿
+</button>
+</div>
+</div>
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=ball%20gown%20wedding%20dress%2C%20princess%20style%2C%20puffy%20skirt%2C%20elegant%20bodice%2C%20on%20mannequin%2C%20professional%20product%20photography&width=300&height=300&seq=photo20&orientation=squarish" alt="公主型婚紗">
+<div class="content">
+<h4 class="font-medium">公主型婚紗</h4>
+<p class="price">NT$ 48,000</p>
+<p class="description">蓬鬆裙擺設計，上身貼合，打造童話般的公主風格，適合正式婚禮。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+預約試穿
+</button>
+</div>
+</div>
+<div class="product-card">
+<img src="https://readdy.ai/api/search-image?query=simple%20minimalist%20wedding%20dress%2C%20clean%20lines%2C%20modern%20design%2C%20elegant%20simplicity%2C%20on%20mannequin%2C%20professional%20product%20photography&width=300&height=300&seq=photo21&orientation=squarish" alt="簡約現代婚紗">
+<div class="content">
+<h4 class="font-medium">簡約現代婚紗</h4>
+<p class="price">NT$ 32,000</p>
+<p class="description">簡潔線條設計，現代感十足，適合追求簡約時尚風格的新娘。</p>
+<button class="btn btn-outline !rounded-button w-full text-sm">
+預約試穿
+</button>
+</div>
+</div>
+</div>
+<div class="text-center mt-6">
+<button class="btn btn-outline !rounded-button">
+查看更多款式
+</button>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xl font-semibold mb-6">精選捧花設計</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-flower-line"></i>
+</div>
+<h4 class="text-lg font-semibold">客製化設計</h4>
+<p>專業花藝師根據新娘禮服風格和喜好，量身打造獨特捧花，確保整體造型完美搭配。</p>
+</div>
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-leaf-line"></i>
+</div>
+<h4 class="text-lg font-semibold">新鮮花材</h4>
+<p>嚴選高品質新鮮花材，專業保鮮處理，確保婚禮當天捧花保持最佳狀態。</p>
+</div>
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-paint-brush-line"></i>
+</div>
+<h4 class="text-lg font-semibold">風格多樣</h4>
+<p>提供多種風格選擇，從浪漫、清新到時尚現代，滿足不同新娘的獨特需求。</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">新娘造型服務</h3>
+<div class="space-y-4">
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-women-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">禮服挑選指導</h4>
+<p class="text-gray-600 text-sm">專業造型師根據您的身形、膚色和婚禮風格，提供最適合的禮服建議。</p>
+</div>
+</div>
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-scissors-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">禮服修改服務</h4>
+<p class="text-gray-600 text-sm">專業裁縫師為您進行禮服修改，確保完美貼合您的身形。</p>
+</div>
+</div>
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-brush-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">專業妝髮服務</h4>
+<p class="text-gray-600 text-sm">資深造型師為您打造完美妝容和髮型，配合禮服風格。</p>
+</div>
+</div>
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-gift-2-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">配飾搭配建議</h4>
+<p class="text-gray-600 text-sm">提供頭飾、首飾、鞋履等配飾搭配建議，打造完整造型。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">新郎造型服務</h3>
+<div class="space-y-4">
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-user-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">西裝訂製服務</h4>
+<p class="text-gray-600 text-sm">提供量身訂製西裝服務，選擇面料、款式和細節，打造獨特風格。</p>
+</div>
+</div>
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-shirt-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">成衣西裝挑選</h4>
+<p class="text-gray-600 text-sm">提供多款成衣西裝選擇，專業顧問協助挑選最適合的款式。</p>
+</div>
+</div>
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-necktie-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">配件搭配服務</h4>
+<p class="text-gray-600 text-sm">提供領帶、口袋巾、袖扣等配件搭配建議，完善整體造型。</p>
+</div>
+</div>
+<div class="service-item">
+<div class="service-icon">
+<i class="ri-scissors-2-line"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">造型指導服務</h4>
+<p class="text-gray-600 text-sm">提供髮型、鬍鬚造型建議，並協助預約專業理髮服務。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">預約穿搭諮詢</h3>
+<p class="text-gray-600 mb-6">填寫以下表單，我們的造型顧問將與您聯繫，為您提供專業的婚禮穿搭建議。</p>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-gray-700 mb-2">姓名 *</label>
+<input type="text" placeholder="請輸入您的姓名" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">聯絡電話 *</label>
+<input type="tel" placeholder="請輸入您的聯絡電話" class="border-none bg-gray-50 rounded">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">諮詢對象</label>
+<div class="relative">
+<select class="border-none bg-gray-50 rounded appearance-none pr-8">
+<option value="">請選擇諮詢對象</option>
+<option value="bride">新娘</option>
+<option value="groom">新郎</option>
+<option value="both">新娘與新郎</option>
+<option value="bridesmaid">伴娘</option>
+<option value="groomsman">伴郎</option>
+</select>
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+<i class="ri-arrow-down-s-line"></i>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮日期</label>
+<div class="date-picker">
+<input type="text" placeholder="請選擇日期" class="border-none bg-gray-50 rounded">
+<i class="ri-calendar-line"></i>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮風格</label>
+<div class="relative">
+<select class="border-none bg-gray-50 rounded appearance-none pr-8">
+<option value="">請選擇婚禮風格</option>
+<option value="classic">傳統正式</option>
+<option value="modern">現代簡約</option>
+<option value="romantic">浪漫唯美</option>
+<option value="outdoor">戶外休閒</option>
+<option value="other">其他</option>
+</select>
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+<i class="ri-arrow-down-s-line"></i>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2">預算範圍</label>
+<div class="relative">
+<select class="border-none bg-gray-50 rounded appearance-none pr-8">
+<option value="">請選擇預算範圍</option>
+<option value="30000-50000">NT$ 30,000 - 50,000</option>
+<option value="50000-80000">NT$ 50,000 - 80,000</option>
+<option value="80000-120000">NT$ 80,000 - 120,000</option>
+<option value="120000+">NT$ 120,000 以上</option>
+</select>
+<div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+<i class="ri-arrow-down-s-line"></i>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-gray-700 mb-2">特殊需求或偏好</label>
+<textarea rows="4" placeholder="請描述您的穿搭偏好、風格喜好或特殊需求..." class="border-none bg-gray-50 rounded"></textarea>
+</div>
+<div class="md:col-span-2 text-center mt-4">
+<button type="submit" class="btn btn-primary !rounded-button px-8">
+<i class="ri-send-plane-fill mr-1"></i> 提交預約
+</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- AI喜帖通頁面 -->
+<div id="invitation" class="tab-pane">
+<div class="bg-white rounded-lg shadow-sm mb-6">
+<div class="p-4 border-b border-gray-200">
+<h3 class="text-lg font-semibold text-gray-800">AI 智能喜帖設計</h3>
+</div>
+
+<div class="chat-container" id="chatContainer">
+<div class="chat-message ai">
+<div class="message-content">歡迎來到 AI 喜帖通！💌✨
+
+我可以為您生成個人化的婚禮請帖，包括：
+• 🎨 客製化文案設計
+• 🖼️ 專屬背景圖片
+• 📧 自動發送功能
+
+請填寫下方表單開始設計您的專屬請帖</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-gray-700 mb-2">賓客姓名</label>
+<input id="guestNameInput" type="text" placeholder="請輸入賓客姓名" class="w-full">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">新郎姓名</label>
+<input id="groomNameInput" type="text" placeholder="請輸入新郎姓名" class="w-full">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">新娘姓名</label>
+<input id="brideNameInput" type="text" placeholder="請輸入新娘姓名" class="w-full">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮日期</label>
+<input id="weddingDateInput" type="date" class="w-full">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮時間</label>
+<input id="weddingTimeInput" type="time" class="w-full">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">婚禮地點</label>
+<input id="venueInput" type="text" placeholder="請輸入婚禮地點" class="w-full">
+</div>
+<div>
+<label class="block text-gray-700 mb-2">設計風格</label>
+<select id="styleInput" class="w-full">
+<option value="">請選擇風格</option>
+<option value="簡約">簡約風格</option>
+<option value="浪漫">浪漫風格</option>
+<option value="復古">復古風格</option>
+<option value="現代">現代風格</option>
+<option value="傳統">傳統風格</option>
+<option value="自然">自然風格</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-700 mb-2">主色調</label>
+<select id="colorInput" class="w-full">
+<option value="">請選擇色調</option>
+<option value="粉色">粉色</option>
+<option value="藍色">藍色</option>
+<option value="紫色">紫色</option>
+<option value="綠色">綠色</option>
+<option value="金色">金色</option>
+<option value="白色">白色優雅</option>
+</select>
+</div>
+</div>
+
+<div class="mt-4">
+<label class="block text-gray-700 mb-2">額外需求</label>
+<textarea id="additionalRequirements" placeholder="請輸入您的自訂需求..." rows="4" class="w-full resize-none"></textarea>
+</div>
+
+<div class="mt-6">
+<button id="generateInvitationBtn" class="btn btn-primary w-full">
+<span id="buttonText">生成請帖</span>
+<span id="loadingText" class="hidden">生成中<span class="loading-dots"></span></span>
+</button>
+</div>
+
+<div class="mt-4 text-center">
+<button id="quickTestButton" class="btn btn-outline">
+<i class="ri-flask-line mr-2"></i>快速測試（自動輸入範例資料）
+</button>
+</div>
+</div>
+</div>
+
+<!-- 婚禮預算助手頁面 -->
+<div id="budget" class="tab-pane">
+<div class="bg-white p-6 rounded-lg shadow-sm mb-8">
+<h2 class="text-xl font-bold mb-6">預算試算工具</h2>
+<p class="text-gray-600 mb-6">輸入您的賓客人數和總預算，AI將為您提供合理的婚禮預算分配建議，幫助您規劃完美婚禮。</p>
+
+<div class="flex flex-col md:flex-row gap-6 mb-6">
+<div class="flex-1">
+<label class="block text-gray-700 mb-2">預計賓客人數 <span class="text-primary">*</span></label>
+<input type="number" id="guestCount" placeholder="請輸入預計賓客人數" min="1" class="w-full">
+</div>
+<div class="flex-1">
+<label class="block text-gray-700 mb-2">總預算金額 (NT$) <span class="text-primary">*</span></label>
+<input type="number" id="totalBudget" placeholder="請輸入總預算金額" min="1" class="w-full">
+</div>
+</div>
+
+<div class="text-center">
+<button id="calculateBtn" class="btn btn-primary px-8">
+開始試算
+</button>
+</div>
+</div>
+
+<!-- 結果區域 (初始隱藏) -->
+<div id="resultSection" class="hidden">
+<div class="bg-white p-6 rounded-lg shadow-sm mb-8">
+<h2 class="text-xl font-bold mb-6">預算分配建議</h2>
+<p class="text-gray-600 mb-6">以下是根據您提供的資訊所生成的預算分配建議，您可以根據個人喜好進行調整。</p>
+
+<div class="overflow-x-auto">
+<table class="budget-table">
+<thead>
+<tr>
+<th>項目名稱</th>
+<th class="text-right">建議金額 (NT$)</th>
+<th class="text-right">預算佔比</th>
+</tr>
+</thead>
+<tbody id="budgetTable">
+<!-- 動態生成的預算項目將在這裡顯示 -->
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h2 class="text-xl font-bold mb-4">建議場地類型</h2>
+<div id="venueRecommendation" class="p-4 bg-gray-50 rounded-md">
+<!-- 場地建議將在這裡顯示 -->
+</div>
+</div>
+</div>
+</div>
+
+<!-- 關於我們頁面 -->
+<div id="about" class="tab-pane">
+<div class="bg-white rounded-lg overflow-hidden shadow-sm mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="p-8 flex flex-col justify-center">
+<h3 class="text-2xl font-semibold mb-4">關於我們</h3>
+<p class="text-gray-600 mb-6">「喜相逢」由一群對婚禮充滿熱忱且擁有科技背景的年輕團隊共同創立。我們兼具婚禮顧問專業與前端開發能力，深知新人在籌備過程中，最需要的是快速、透明、貼心的協助。因此，我們將傳統繁複的溝通流程，轉化為直覺易用的線上體驗，並在幕後引入 AI 助手，讓每一步都更精準、更省心。</p>
+<p class="text-gray-600 mb-6">我們相信，每一場婚禮都該是獨一無二的幸福儀式；「喜相逢」將用專業與科技，陪伴新人輕鬆實現夢想中的美好時刻。</p>
+</div>
+<div class="bg-gray-100 h-80 overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=wedding%20planning%20team%2C%20professional%20wedding%20planners%20in%20office%2C%20diverse%20team%20working%20together%2C%20creative%20wedding%20planning%20environment&width=600&height=400&seq=photo22&orientation=landscape" alt="我們的團隊" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xl font-semibold mb-6">我們的核心價值</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-heart-3-line"></i>
+</div>
+<h4 class="text-lg font-semibold">以客為本</h4>
+<p>我們將新人的需求和夢想放在首位，傾聽每一個想法，尊重每一個決定，為您量身打造理想婚禮。</p>
+</div>
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-creative-commons-line"></i>
+</div>
+<h4 class="text-lg font-semibold">科技驅動</h4>
+<p>以前端互動及 AI 智能，取代冗長的人工作業，提升效率與準確度。</p>
+</div>
+<div class="feature-box">
+<div class="feature-icon">
+<i class="ri-award-line"></i>
+</div>
+<h4 class="text-lg font-semibold">專業品質</h4>
+<p>我們擁有豐富的行業經驗和專業技能，注重每個細節，確保婚禮的每個環節都達到最高標準。</p>
+</div>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">我們的故事</h3>
+<p class="text-gray-600 mb-4">在一次好友的婚禮籌備中，我們深切體會到「資訊分散、溝通繁瑣、預算失控」對新人造成的壓力：從場地諮詢到佈置設計，甚至一張精美的喜帖，都要在不同平台、不同窗口間來回奔波。作為一群熱愛科技與細節的婚禮策劃人，我們心想：「是否能用更直覺、更迅速的方式，把這一切串在一起？」</p>
+<p class="text-gray-600 mb-4">於是，帶著對完美婚禮體驗的執念，我們在2025年創立了「喜相逢」。起初，只是一套簡單的線上表單和案例展示；隨著用戶反饋與團隊不斷打磨，我們加入了動態互動版型、響應式排版，以及幕後默默運行的 AI 助手，讓新人只需輕鬆填寫喜好與需求，就能快速得到個性化的策劃建議與範例設計。</p>
+<p class="text-gray-600">今天的「喜相逢」，已成為一站式婚禮策劃平台，用細心與專業連結每一位新人與供應商；我們堅信，婚禮不該是耗費心力的煩惱，而是一次值得珍藏的美好旅程。未來，我們將持續聆聽使用者的聲音，攜手更多夥伴，讓每一場「喜相逢」都成為幸福的開始</p>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-sm">
+<h3 class="text-xl font-semibold mb-4">聯絡我們</h3>
+<div class="space-y-4">
+<div class="flex items-start">
+<div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+<i class="ri-map-pin-line text-primary"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">地址</h4>
+<p class="text-gray-600">台北市信義區松仁路100號8樓</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+<i class="ri-phone-line text-primary"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">電話</h4>
+<p class="text-gray-600">02-2345-6789</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+<i class="ri-mail-line text-primary"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">電子郵件</h4>
+<p class="text-gray-600">service@weddingplanner.com.tw</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+<i class="ri-time-line text-primary"></i>
+</div>
+<div>
+<h4 class="font-medium mb-1">營業時間</h4>
+<p class="text-gray-600">週二至週日 10:00-19:00 (週一公休)</p>
+</div>
+</div>
+</div>
+<div class="mt-6">
+<h4 class="font-medium mb-3">社群媒體</h4>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-primary">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-primary">
+<i class="ri-instagram-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-primary">
+<i class="ri-line-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-primary">
+<i class="ri-youtube-fill"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// 全方位婚禮策劃平台 - 整合版本
+class WeddingPlatform {
+constructor() {
+this.currentTab = 'consultation';
+this.demoMode = false;
+this.isProcessing = false;
+this.init();
+}
+
+init() {
+this.setupEventListeners();
+this.updateConnectionStatus();
+this.showWelcomeMessage();
+}
+
+setupEventListeners() {
+// 側邊欄導航
+document.querySelectorAll('.nav-item').forEach(item => {
+item.addEventListener('click', (e) => {
+e.preventDefault();
+const tab = item.getAttribute('data-tab');
+this.switchTab(tab);
+});
+});
+
+// 手機版選單切換
+document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+this.toggleMobileSidebar();
+});
+
+// 展示模式切換
+document.getElementById('demoModeButton').addEventListener('click', () => {
+this.toggleDemoMode();
+});
+
+// AI 喜帖通功能
+document.getElementById('generateInvitationBtn').addEventListener('click', () => {
+this.generateInvitation();
+});
+
+document.getElementById('quickTestButton').addEventListener('click', () => {
+this.fillTestData();
+});
+
+// 預算計算器功能
+document.getElementById('calculateBtn').addEventListener('click', () => {
+this.calculateBudget();
+});
+
+// Enter 鍵快速操作
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+if (this.currentTab === 'invitation') {
+this.generateInvitation();
+} else if (this.currentTab === 'budget') {
+this.calculateBudget();
+}
+}
+});
+}
+
+// 切換頁籤
+switchTab(tabName) {
+// 移除所有導航項目的 active 狀態
+document.querySelectorAll('.nav-item').forEach(item => {
+item.classList.remove('active');
+});
+
+// 隱藏所有頁籤內容
+document.querySelectorAll('.tab-pane').forEach(pane => {
+pane.classList.remove('active');
+});
+
+// 設置當前選中的導航項目和頁籤
+const activeNavItem = document.querySelector(`[data-tab="${tabName}"]`);
+const activeTabPane = document.getElementById(tabName);
+
+if (activeNavItem && activeTabPane) {
+activeNavItem.classList.add('active');
+activeTabPane.classList.add('active');
+this.currentTab = tabName;
+this.updatePageTitle(tabName);
+}
+}
+
+// 更新頁面標題
+updatePageTitle(tabName) {
+const titles = {
+'consultation': '預約諮詢',
+'wedding-planning': '婚禮策劃',
+'photography': '攝影團隊',
+'decoration': '婚佈小幫手',
+'fashion': '幸福穿搭指南',
+'invitation': 'AI喜帖通',
+'budget': '婚禮預算助手',
+'about': '關於我們'
+};
+
+const titleElement = document.getElementById('pageTitle');
+if (titleElement && titles[tabName]) {
+titleElement.textContent = titles[tabName];
+}
+}
+
+// 手機版側邊欄切換
+toggleMobileSidebar() {
+const sidebar = document.getElementById('sidebar');
+sidebar.classList.toggle('mobile-open');
+}
+
+// 切換展示模式
+toggleDemoMode() {
+this.demoMode = !this.demoMode;
+const button = document.getElementById('demoModeButton');
+
+if (this.demoMode) {
+button.innerHTML = '<i class="ri-eye-line mr-1"></i> 展示模式 ON';
+button.className = 'btn px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors';
+this.showNotification('展示模式已啟用', 'info');
+} else {
+button.innerHTML = '<i class="ri-eye-line mr-1"></i> 展示模式';
+button.className = 'btn btn-primary';
+this.showNotification('展示模式已關閉', 'info');
+}
+}
+
+// 更新連線狀態
+updateConnectionStatus() {
+const statusElement = document.getElementById('connectionStatus');
+statusElement.classList.remove('error');
+statusElement.classList.add('connected');
+statusElement.innerHTML = '<i class="ri-wifi-line"></i><span>系統已連線</span>';
+}
+
+// AI 喜帖通 - 顯示歡迎訊息
+showWelcomeMessage() {
+// 這個方法在切換到 invitation 頁籤時可以被調用
+}
+
+// AI 喜帖通 - 填充測試資料
+fillTestData() {
+document.getElementById('guestNameInput').value = '王小明';
+document.getElementById('groomNameInput').value = '李大華';
+document.getElementById('brideNameInput').value = '陳美麗';
+document.getElementById('weddingDateInput').value = '2024-12-25';
+document.getElementById('weddingTimeInput').value = '18:00';
+document.getElementById('venueInput').value = '台北君悅酒店';
+document.getElementById('styleInput').value = '浪漫';
+document.getElementById('colorInput').value = '粉色';
+document.getElementById('additionalRequirements').value = '希望加入一些花朵裝飾，營造溫馨浪漫的氛圍。';
+
+this.showNotification('範例資料已填入！', 'success');
+}
+
+// AI 喜帖通 - 生成請帖
+async generateInvitation() {
+if (this.isProcessing) {
+this.showNotification('請等待當前請帖生成完成', 'warning');
+return;
+}
+
+// 讀取表單資料
+const guestName = document.getElementById('guestNameInput').value.trim();
+const groomName = document.getElementById('groomNameInput').value.trim();
+const brideName = document.getElementById('brideNameInput').value.trim();
+const weddingDate = document.getElementById('weddingDateInput').value;
+const weddingTime = document.getElementById('weddingTimeInput').value;
+const venue = document.getElementById('venueInput').value.trim();
+const style = document.getElementById('styleInput').value;
+const colorScheme = document.getElementById('colorInput').value;
+const additionalRequirements = document.getElementById('additionalRequirements').value.trim();
+
+// 基本驗證
+if (!guestName || !groomName || !brideName || !weddingDate || !venue) {
+this.showNotification('請填寫完整的賓客姓名、新人姓名、日期和地點資訊！', 'warning');
+return;
+}
+
+this.isProcessing = true;
+this.updateInvitationButtonState(true);
+
+// 添加用戶訊息到聊天區域
+let userMessage = `為 ${guestName} 生成 ${groomName} & ${brideName} 的婚禮請帖\n📅 ${weddingDate} ${weddingTime || ''}\n📍 ${venue}`;
+if (style) userMessage += `\n🎨 ${style}風格`;
+if (colorScheme) userMessage += ` ${colorScheme}色調`;
+if (additionalRequirements) userMessage += `\n📝 額外需求：${additionalRequirements}`;
+
+this.addChatMessage('user', userMessage);
+
+try {
+// 模擬 AI 生成過程
+this.addChatMessage('ai', '🎨 正在為您生成專屬請帖<span class="loading-dots"></span>');
+
+await this.sleep(3000); // 模擬處理時間
+
+// 移除處理中訊息
+this.removeLastProcessingMessage();
+
+// 生成回應
+const response = this.generateInvitationResponse({
+guestName, groomName, brideName, weddingDate, weddingTime, venue, style, colorScheme, additionalRequirements
+});
+
+this.addChatMessage('ai', response);
+this.showNotification('請帖已成功生成！', 'success');
+
+} catch (error) {
+this.showNotification(`生成失敗：${error.message}`, 'error');
+} finally {
+this.isProcessing = false;
+this.updateInvitationButtonState(false);
+}
+}
+
+// 生成請帖回應內容
+generateInvitationResponse(data) {
+const { guestName, groomName, brideName, venue, weddingDate, weddingTime, style, colorScheme, additionalRequirements } = data;
+
+const formatDate = weddingDate ? new Date(weddingDate).toLocaleDateString('zh-TW', {
+year: 'numeric',
+month: 'long',
+day: 'numeric'
+}) : '美好的日子';
+
+const formatTime = weddingTime || '美好的時刻';
+const finalVenue = venue || '美麗的婚禮會場';
+const finalStyle = style || '簡約';
+const finalColor = colorScheme || '粉色';
+
+let response = `🎨 **專屬請帖設計完成！**\n\n`;
+response += `📝 **AI 生成的個人化文案：**\n\n`;
+response += `✨ **誠摯邀請** ✨\n\n`;
+response += `親愛的 ${guestName}，\n\n`;
+response += `我們懷著無比喜悅的心情，邀請您來見證 **${groomName}** 與 **${brideName}** 的愛情結晶！\n\n`;
+response += `💕 在愛情的道路上，我們攜手走過了無數美好時光，如今即將在您的見證下，許下永恆的承諾。\n\n`;
+response += `📅 **婚禮資訊**\n`;
+response += `🗓️ 日期：${formatDate}\n`;
+response += `⏰ 時間：${formatTime}\n`;
+response += `📍 地點：${finalVenue}\n\n`;
+
+if (additionalRequirements) {
+response += `🌸 **特別設計：**\n${additionalRequirements}\n\n`;
+}
+
+response += `您的到來將為我們的特別日子增添無限溫暖與歡樂。期待與您分享這份幸福！\n\n`;
+response += `此致\n敬禮\n\n`;
+response += `${groomName} & ${brideName}\n敬邀\n\n`;
+response += `🖼️ **已生成 ${finalColor}${finalStyle} 風格背景圖片**\n`;
+response += `📧 **請帖已準備就緒，可供下載或發送**`;
+
+return response;
+}
+
+// 更新請帖生成按鈕狀態
+updateInvitationButtonState(loading) {
+const buttonText = document.getElementById('buttonText');
+const loadingText = document.getElementById('loadingText');
+const button = document.getElementById('generateInvitationBtn');
+
+if (loading) {
+buttonText.classList.add('hidden');
+loadingText.classList.remove('hidden');
+button.disabled = true;
+button.classList.add('opacity-75', 'cursor-not-allowed');
+} else {
+buttonText.classList.remove('hidden');
+loadingText.classList.add('hidden');
+button.disabled = false;
+button.classList.remove('opacity-75', 'cursor-not-allowed');
+}
+}
+
+// 添加聊天訊息
+addChatMessage(type, content) {
+const chatContainer = document.getElementById('chatContainer');
+const messageDiv = document.createElement('div');
+messageDiv.className = `chat-message ${type}`;
+messageDiv.innerHTML = `<div class="message-content">${this.formatMessageContent(content)}</div>`;
+chatContainer.appendChild(messageDiv);
+chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+// 格式化訊息內容
+formatMessageContent(content) {
+return content
+.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+.replace(/\n/g, '<br>')
+.replace(/• /g, '• ');
+}
+
+// 移除最後一條處理中訊息
+removeLastProcessingMessage() {
+const chatContainer = document.getElementById('chatContainer');
+const messages = chatContainer.querySelectorAll('.chat-message.ai');
+if (messages.length > 0) {
+const lastMessage = messages[messages.length - 1];
+if (lastMessage.innerHTML.includes('loading-dots')) {
+chatContainer.removeChild(lastMessage);
+}
+}
+}
+
+// 預算計算器
+calculateBudget() {
+const guestCount = parseInt(document.getElementById('guestCount').value);
+const totalBudget = parseInt(document.getElementById('totalBudget').value);
+
+if (!guestCount || !totalBudget) {
+this.showNotification('請填寫賓客人數和總預算金額', 'warning');
+return;
+}
+
+// 預算分配比例
+const budgetAllocation = [
+{ name: '餐飲費用', percentage: 0.40 },
+{ name: '場地租金', percentage: 0.20 },
+{ name: '攝影團隊', percentage: 0.15 },
+{ name: '佈置費用', percentage: 0.10 },
+{ name: '喜帖費用', percentage: 0.05 },
+{ name: '伴手禮費用', percentage: 0.10 }
+];
+
+// 清空並填充表格
+const budgetTable = document.getElementById('budgetTable');
+budgetTable.innerHTML = '';
+
+budgetAllocation.forEach(item => {
+const amount = Math.round(totalBudget * item.percentage);
+const percentText = (item.percentage * 100).toFixed(0) + '%';
+
+const row = document.createElement('tr');
+row.innerHTML = `
+<td>${item.name}</td>
+<td class="text-right">${this.formatCurrency(amount)}</td>
+<td class="text-right">${percentText}</td>
+`;
+budgetTable.appendChild(row);
+});
+
+// 設置場地建議
+const budgetPerPerson = totalBudget / guestCount;
+let venueType = '';
+
+if (budgetPerPerson >= 10000) {
+venueType = '五星級飯店或高級婚宴會館，提供豪華的場地設施和頂級餐飲服務，適合追求高品質婚禮體驗的新人。';
+} else if (budgetPerPerson >= 6000) {
+venueType = '四星級飯店或精品婚宴場地，提供優質的場地和餐飲服務，兼具品質與價格的平衡。';
+} else if (budgetPerPerson >= 3000) {
+venueType = '特色餐廳或中型婚宴會館，提供溫馨舒適的婚禮環境，適合中等預算的新人。';
+} else {
+venueType = '戶外場地、社區中心或小型餐廳，提供簡約而有特色的婚禮選擇，適合小型婚禮或預算有限的新人。';
+}
+
+document.getElementById('venueRecommendation').textContent = venueType;
+
+// 顯示結果區域
+const resultSection = document.getElementById('resultSection');
+resultSection.classList.remove('hidden');
+resultSection.scrollIntoView({ behavior: 'smooth' });
+
+this.showNotification('預算分配計算完成！', 'success');
+}
+
+// 格式化金額
+formatCurrency(amount) {
+return new Intl.NumberFormat('zh-TW', {
+style: 'decimal',
+minimumFractionDigits: 0,
+maximumFractionDigits: 0
+}).format(amount);
+}
+
+// 顯示通知
+showNotification(message, type = 'info', duration = 3000) {
+const notificationDiv = document.createElement('div');
+notificationDiv.className = `notification notification-${type}`;
+notificationDiv.textContent = message;
+document.body.appendChild(notificationDiv);
+
+setTimeout(() => {
+if (notificationDiv.parentNode) {
+notificationDiv.parentNode.removeChild(notificationDiv);
+}
+}, duration);
+}
+
+// 睡眠函數
+sleep(ms) {
+return new Promise(resolve => setTimeout(resolve, ms));
+}
+}
+
+// 頁面載入完成後初始化系統
+document.addEventListener('DOMContentLoaded', () => {
+window.weddingPlatform = new WeddingPlatform();
+});
+</script>
+</body>
+</html>

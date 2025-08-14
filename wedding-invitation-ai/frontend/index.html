@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚禮請帖 AI 設計系統</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #f472b6;
+            --primary-dark: #ec4899;
+        }
+
+        /* 從 index_test.html 擷取的側邊欄樣式 */
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f9f5f8;
+        }
+
+        /* 側邊欄樣式 */
+        .sidebar {
+            background-color: #f5eef4;
+            width: 200px;
+            min-height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 20px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            background: linear-gradient(135deg, #fdf2f8, #f3e8ff);
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(236, 72, 153, 0.3);
+            margin-bottom: 12px;
+            background: white;
+        }
+
+        .logo i {
+            font-size: 24px;
+            color: #e83e8c;
+        }
+
+        .brand-info h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0 0 4px 0;
+        }
+
+        .brand-info p {
+            font-size: 12px;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .main-content {
+            margin-left: 200px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            color: #666;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: #f0e6ef;
+            color: #e83e8c;
+            border-left-color: #e83e8c;
+        }
+
+        .nav-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .status-indicator {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-indicator.connected {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-indicator.error {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 200;
+                padding: 8px;
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+        }
+
+        /* 保持原有的樣式 */
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .notification-success {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+        }
+
+        .notification-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .notification-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .notification-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border-left: 4px solid #ef4444;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .action-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 4px;
+        }
+
+        .action-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .message-actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .form-field {
+            margin-bottom: 16px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-message {
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .chat-message.user {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .chat-message.ai {
+            background: #fdf2f8;
+            border-left: 4px solid #ec4899;
+        }
+
+        .message-content {
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50 min-h-screen">
+    <!-- 手機版選單切換按鈕 -->
+    <button id="mobileMenuToggle" class="mobile-menu-toggle">
+        <i class="ri-menu-line text-xl"></i>
+    </button>
+
+    <!-- 從 index_test.html 複製的側邊欄 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="ri-heart-3-fill"></i>
+            </div>
+            <div class="brand-info">
+                <h1>囍相逢</h1>
+                <p>全方位婚禮策劃平台</p>
+            </div>
+        </div>
+
+        <nav class="mt-6 flex flex-col h-full">
+            <div class="flex-1">
+                <a href="#" class="nav-item" data-tab="consultation">
+                    <i class="ri-calendar-line"></i>
+                    <span>預約諮詢</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="wedding-planning">
+                    <i class="ri-heart-line"></i>
+                    <span>婚禮策劃</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="photography">
+                    <i class="ri-camera-line"></i>
+                    <span>攝影團隊</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="decoration">
+                    <i class="ri-magic-line"></i>
+                    <span>婚佈小幫手</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="fashion">
+                    <i class="ri-t-shirt-line"></i>
+                    <span>幸福穿搭指南</span>
+                </a>
+                <a href="#" class="nav-item active" data-tab="invitation">
+                    <i class="ri-mail-send-line"></i>
+                    <span>AI喜帖通</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="budget">
+                    <i class="ri-money-dollar-circle-line"></i>
+                    <span>AI婚禮預算助手</span>
+                </a>
+            </div>
+            <div class="mt-auto">
+                <a href="#" class="nav-item" data-tab="about">
+                    <i class="ri-information-line"></i>
+                    <span>關於我們</span>
+                </a>
+                <div id="connectionStatus" class="status-indicator connected mt-2 mx-4">
+                    <i class="ri-wifi-line"></i>
+                    <span>系統已連線</span>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 原有的主要內容區 - 調整為使用 main-content 類 -->
+    <div class="main-content">
+        <div class="max-w-4xl mx-auto">
+            <header class="bg-white rounded-lg shadow-sm p-4 mb-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-400 rounded-lg flex items-center justify-center">
+                            <i class="ri-heart-fill text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">婚禮請帖 AI 設計系統</h1>
+                            <p class="text-sm text-gray-600">Gemini 智能設計</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        
+                        <button id="demoModeButton" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                            <i class="ri-presentation-line mr-1"></i>展示模式
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="bg-white rounded-lg shadow-sm">
+                <div class="p-4 border-b border-gray-200">
+                    <h2 id="chatTitle" class="text-lg font-semibold text-gray-800">新的請帖設計</h2>
+                    <div id="processingStatus" class="text-sm text-gray-600 mt-1 hidden"></div>
+                </div>
+                
+                <div id="chatContainer" class="overflow-y-auto p-4 space-y-4" style="height: 300px;">
+                    </div>
+            </div>
+
+            <div class="form-container mt-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-field">
+                        <label for="guestNameInput">賓客姓名</label>
+                        <input id="guestNameInput" type="text" placeholder="請輸入賓客姓名" 
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
+                    </div>
+                    <div class="form-field">
+                        <label for="groomNameInput">新郎姓名</label>
+                        <input id="groomNameInput" type="text" placeholder="請輸入新郎姓名" 
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
+                    </div>
+                    <div class="form-field">
+                        <label for="brideNameInput">新娘姓名</label>
+                        <input id="brideNameInput" type="text" placeholder="請輸入新娘姓名" 
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
+                    </div>
+                    <div class="form-field">
+                        <label for="weddingDateInput">婚禮日期</label>
+                        <input id="weddingDateInput" type="date" 
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
+                    </div>
+                    <div class="form-field">
+                        <label for="weddingTimeInput">婚禮時間</label>
+                        <input id="weddingTimeInput" type="time" 
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
+                    </div>
+                    <div class="form-field">
+                        <label for="venueInput">婚禮地點</label>
+                        <input id="venueInput" type="text" placeholder="請輸入婚禮地點" 
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
+                    </div>
+                    <div class="form-field">
+                        <label for="styleInput">設計風格</label>
+                        <select id="styleInput" class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                            <option value="">請選擇風格</option>
+                            <option value="簡約">簡約風格</option>
+                            <option value="浪漫">浪漫風格</option>
+                            <option value="復古">復古風格</option>
+                            <option value="現代">現代風格</option>
+                            <option value="傳統">傳統風格</option>
+                            <option value="自然">自然風格</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="colorInput">主色調</label>
+                        <select id="colorInput" class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                            <option value="">請選擇色調</option>
+                            <option value="粉色">粉色</option>
+                            <option value="藍色">藍色</option>
+                            <option value="紫色">紫色</option>
+                            <option value="綠色">綠色</option>
+                            <option value="金色">金色</option>
+                            <option value="白色">白色優雅</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-field mt-4">
+                    <label for="additionalRequirements">額外需求</label>
+                    <textarea id="additionalRequirements" 
+                        placeholder="請輸入您的自訂需求..." 
+                        rows="4"
+                        class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-pink-500 focus:border-transparent resize-none">
+                    </textarea>
+                </div>
+                
+                <div class="mt-6">
+                    <button id="sendButton" 
+                        class="w-full bg-pink-500 text-white py-4 rounded-lg hover:bg-pink-600 transition-colors flex items-center justify-center gap-2 text-lg font-medium">
+                        <span id="buttonText">生成請帖</span>
+                        <span id="loadingText" class="hidden">生成中<span class="loading-dots"></span></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <button id="quickTestButton" class="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors">
+                    <i class="ri-flask-line mr-2"></i>快速測試（自動輸入範例資料）
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="w-16 h-16 mx-auto mb-4">
+                <i class="ri-heart-pulse-line text-4xl text-pink-500 animate-pulse"></i>
+            </div>
+            <h3 class="text-lg font-medium text-gray-800 mb-2">正在生成請帖</h3>
+            <p class="text-gray-600"><span class="loading-dots">AI 正在為您設計專屬請帖</span></p>
+        </div>
+    </div>
+
+    <script>
+        // 婚禮請帖 AI 設計系統 - 完整修復版本
+        console.log('🚀 婚禮請帖 AI 設計系統開始載入...');
+
+        // API 配置
+        const CONFIG = {
+            N8N_WEBHOOK_URL: 'http://localhost:5678/webhook/wedding-invitation-ai',
+            PDF_SERVICE_URL: 'http://localhost:3001'
+        };
+
+        class WeddingInvitationAI {
+            constructor() {
+                console.log('🎨 初始化婚禮請帖 AI 系統...');
+                
+                this.currentChatId = 'chat-1';
+                this.demoMode = false;
+                this.isProcessing = false;
+                this.chats = {
+                    'chat-1': {
+                        title: '新的請帖設計',
+                        date: new Date().toISOString().split('T')[0],
+                        messages: []
+                    }
+                };
+                
+                this.init();
+            }
+
+            init() {
+                console.log('🔄 開始初始化系統...');
+                
+                try {
+                    this.setupEventListeners();
+                    this.checkSystemStatus();
+                    this.showWelcomeMessage();
+                    
+                    console.log('✅ 系統初始化完成！');
+                } catch (error) {
+                    console.error('❌ 初始化失敗:', error);
+                    this.showErrorMessage('系統初始化失敗：' + error.message);
+                }
+            }
+
+            // 設置事件監聽器
+            setupEventListeners() {
+                console.log('🎧 設置事件監聽器...');
+                
+                // 導航項目點擊事件
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        // 移除所有 active 狀態
+                        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                        // 添加當前項目的 active 狀態
+                        item.classList.add('active');
+                    });
+                });
+
+                // 手機版選單切換
+                document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.toggle('mobile-open');
+                });
+                
+                // 發送按鈕
+                document.getElementById('sendButton')
+                    .addEventListener('click', () => this.sendMessage());
+                
+                // 展示模式按鈕
+                document.getElementById('demoModeButton')
+                    .addEventListener('click', () => this.toggleDemoMode());
+                
+                // 快速測試按鈕  
+                document.getElementById('quickTestButton')
+                    .addEventListener('click', () => this.quickTest());
+
+                // Enter 鍵快速發送
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                        this.sendMessage();
+                    }
+                });
+            }
+
+            showWelcomeMessage() {
+                const welcomeMsg = {
+                    type: 'ai',
+                    content: '歡迎使用 AI 婚禮請帖設計系統！🎨✨\n\n我可以幫您：\n• 📝 使用 **Gemini AI** 根據您的資訊生成個人化文案\n• 🖼️ 使用 **Hugging Face** 生成專屬背景圖片\n• 📧 自動發送到指定信箱\n\n💡 **請填寫下方表單資訊：**\n• 👰🤵 新郎新娘姓名\n• 📅 婚禮日期時間和地點\n• 🎨 喜歡的色彩風格\n• 📝 任何額外需求\n\n填寫完成後點擊「生成請帖」按鈕即可開始設計！'
+                };
+                this.addMessage(welcomeMsg);
+            }
+
+            // 添加訊息到聊天區域
+            addMessage(message) {
+                const chatContainer = document.getElementById('chatContainer');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${message.type}`;
+                
+                let content = `<div class="message-content">${this.formatMessageContent(message.content)}</div>`;
+                
+                if (message.hasActions && message.actions) {
+                    content += '<div class="message-actions">';
+                    message.actions.forEach(action => {
+                        content += `<button class="action-button" onclick="weddingAI.handleAction('${action.action}')">
+                            <i class="${action.icon}"></i>${action.text}
+                        </button>`;
+                    });
+                    content += '</div>';
+                }
+                
+                messageDiv.innerHTML = content;
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // 儲存到聊天記錄
+                this.chats[this.currentChatId].messages.push(message);
+            }
+
+            // 格式化訊息內容
+            formatMessageContent(content) {
+                return content
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/• /g, '• ');
+            }
+
+            // 切換展示模式
+            toggleDemoMode() {
+                this.demoMode = !this.demoMode;
+                const button = document.getElementById('demoModeButton');
+                
+                if (this.demoMode) {
+                    button.innerHTML = '<i class="ri-presentation-line mr-1"></i>展示模式 ON';
+                    button.className = 'px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors';
+                    this.showNotification('展示模式已啟用 - 將模擬 AI 回應', 'info');
+                } else {
+                    button.innerHTML = '<i class="ri-presentation-line mr-1"></i>展示模式';
+                    button.className = 'px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors';
+                    this.showNotification('展示模式已關閉', 'info');
+                }
+            }
+
+            // 快速測試
+            quickTest() {
+                document.getElementById('guestNameInput').value = '彭厚勛';
+                document.getElementById('groomNameInput').value = '李鍾碩';
+                document.getElementById('brideNameInput').value = '李知恩';
+                document.getElementById('weddingDateInput').value = '2025-07-19';
+                document.getElementById('weddingTimeInput').value = '18:00';
+                document.getElementById('venueInput').value = '南寮漁港';
+                document.getElementById('styleInput').value = '浪漫';
+                document.getElementById('colorInput').value = '粉色';
+                document.getElementById('additionalRequirements').value = '還記得上學的時候我們三個都會一起吃飯聊天，一起做作業一起被老師罵，什麼都一起，這段回憶真的很感人。';
+                
+                this.showNotification('範例資料已填入！', 'success');
+            }
+
+            // 發送訊息
+            async sendMessage() {
+                if (this.isProcessing) {
+                    this.showNotification('請等待當前請帖生成完成', 'warning');
+                    return;
+                }
+
+                // 讀取表單資料
+                const guestName = document.getElementById('guestNameInput').value.trim();
+                const groomName = document.getElementById('groomNameInput').value.trim();
+                const brideName = document.getElementById('brideNameInput').value.trim();
+                const weddingDate = document.getElementById('weddingDateInput').value;
+                const weddingTime = document.getElementById('weddingTimeInput').value;
+                const venue = document.getElementById('venueInput').value.trim();
+                const style = document.getElementById('styleInput').value;
+                const colorScheme = document.getElementById('colorInput').value;
+                const additionalRequirements = document.getElementById('additionalRequirements').value.trim();
+
+                // 基本驗證
+                if (!guestName || !groomName || !brideName || !weddingDate || !venue) {
+                    this.showNotification('請填寫完整的賓客姓名、新人姓名、日期和地點資訊！', 'warning');
+                    return;
+                }
+
+                // 組裝資料
+                const weddingData = {
+                    guestName,
+                    groomName,
+                    brideName,
+                    weddingDate,
+                    weddingTime,
+                    venue,
+                    style,
+                    colorScheme,
+                    additionalRequirements
+                };
+
+                console.log('📝 準備發送婚禮資料:', weddingData);
+
+                // 添加用戶訊息
+                let userMessage = `為 ${guestName} 生成 ${groomName} & ${brideName} 的婚禮請帖\n📅 ${weddingDate} ${weddingTime || ''}\n📍 ${venue}`;
+                if (style) userMessage += `\n🎨 ${style}風格`;
+                if (colorScheme) userMessage += ` ${colorScheme}色調`;
+                if (additionalRequirements) userMessage += `\n📝 額外需求：${additionalRequirements}`;
+                
+                this.addMessage({ type: 'user', content: userMessage });
+
+                this.isProcessing = true;
+                this.updateButtonState(true);
+                
+                try {
+                    await this.sendToN8nWorkflow(weddingData);
+                } finally {
+                    this.isProcessing = false;
+                    this.updateButtonState(false);
+                }
+            }
+
+            // 更新按鈕狀態
+            updateButtonState(loading) {
+                const buttonText = document.getElementById('buttonText');
+                const loadingText = document.getElementById('loadingText');
+                const sendButton = document.getElementById('sendButton');
+                
+                if (loading) {
+                    buttonText.classList.add('hidden');
+                    loadingText.classList.remove('hidden');
+                    sendButton.disabled = true;
+                    sendButton.classList.add('opacity-75', 'cursor-not-allowed');
+                } else {
+                    buttonText.classList.remove('hidden');
+                    loadingText.classList.add('hidden');
+                    sendButton.disabled = false;
+                    sendButton.classList.remove('opacity-75', 'cursor-not-allowed');
+                }
+            }
+
+            // 發送到 n8n 工作流程
+            async sendToN8nWorkflow(weddingData) {
+                console.log('📤 發送資料到 n8n:', weddingData);
+                
+                this.showProcessingStatus(true, '正在生成請帖...');
+                this.showLoadingOverlay(true);
+                
+                // 添加處理中的訊息
+                const processingMsg = { 
+                    type: 'ai', 
+                    content: `🎨 正在為 ${weddingData.groomName} & ${weddingData.brideName} 生成專屬請帖<span class="loading-dots"></span>`,
+                    isProcessing: true
+                };
+                this.addMessage(processingMsg);
+
+                const requestBody = {
+                    action: 'generate_invitation',
+                    guestName: weddingData.guestName,
+                    weddingInfo: {
+                        groomName: weddingData.groomName,
+                        brideName: weddingData.brideName,
+                        weddingDate: weddingData.weddingDate,
+                        weddingTime: weddingData.weddingTime,
+                        venue: weddingData.venue,
+                        style: weddingData.style,
+                        colorScheme: weddingData.colorScheme,
+                        additionalRequirements: weddingData.additionalRequirements
+                    }
+                };
+
+                try {
+                    if (this.demoMode) {
+                        // 展示模式 - 模擬回應
+                        setTimeout(() => {
+                            this.handleDemoResponse(weddingData);
+                            this.showProcessingStatus(false);
+                            this.showLoadingOverlay(false);
+                            this.removeProcessingMessage();
+                        }, 3000);
+                        return;
+                    }
+
+                    const response = await fetch(CONFIG.N8N_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(requestBody)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    console.log('📥 n8n 回應:', result);
+                    
+                    this.handleN8nResponse(result);
+
+                } catch (error) {
+                    console.error('❌ n8n 請求失敗:', error);
+                    this.handleError(error);
+                } finally {
+                    this.showProcessingStatus(false);
+                    this.showLoadingOverlay(false);
+                    // 移除處理中的訊息
+                    this.removeProcessingMessage();
+                }
+            }
+
+            // 處理展示模式回應
+            handleDemoResponse(weddingData) {
+                // The processing message removal is handled in sendToN8nWorkflow's setTimeout
+                
+                const { groomName, brideName, venue, weddingDate, weddingTime, style, colorScheme, additionalRequirements } = weddingData;
+                
+                const formatDate = weddingDate ? new Date(weddingDate).toLocaleDateString('zh-TW', {
+                    year: 'numeric',
+                    month: 'long', 
+                    day: 'numeric'
+                }) : '美好的日子';
+                
+                const formatTime = weddingTime || '美好的時刻';
+                const finalVenue = venue || '美麗的婚禮會場';
+                const finalStyle = style || '簡約';
+                const finalColor = colorScheme || '粉色';
+                
+                let response = `🎨 **專屬請帖設計完成！**\n\n`;
+                response += `📝 **Gemini AI 生成的個人化文案：**\n\n`;
+                response += `✨ **誠摯邀請** ✨\n\n`;
+                response += `親愛的 ${weddingData.guestName || '朋友'}，\n\n`;
+                response += `我們懷著無比喜悅的心情，邀請您來見證 **${groomName}** 與 **${brideName}** 的愛情結晶！\n\n`;
+                response += `💕 在愛情的道路上，我們攜手走過了無數美好時光，如今即將在您的見證下，許下永恆的承諾。\n\n`;
+                response += `📅 **婚禮資訊**\n`;
+                response += `🗓️ 日期：${formatDate}\n`;
+                response += `⏰ 時間：${formatTime}\n`;
+                response += `📍 地點：${finalVenue}\n\n`;
+                
+                if (additionalRequirements) {
+                    response += `🌸 **特別設計：**\n${additionalRequirements}\n\n`;
+                }
+                
+                response += `您的到來將為我們的特別日子增添無限溫暖與歡樂。期待與您分享這份幸福！\n\n`;
+                response += `此致\n敬禮\n\n`;
+                response += `${groomName} & ${brideName}\n敬邀\n\n`;
+                
+                response += `🖼️ **Hugging Face 生成的${finalColor}${finalStyle}風格背景：**\n`;
+                response += `[模擬生成的背景圖片]\n\n`;
+                
+                response += `📧 **模擬發送狀態：**\n✅ 已模擬生成個人化請帖\n✅ 已模擬發送到指定信箱\n\n`;
+                response += `🎓 *展示模式 - 根據您提供的資訊生成*`;
+
+                const aiMessage = {
+                    type: 'ai',
+                    content: response,
+                    hasActions: true,
+                    actions: [
+                        { text: '重新生成', icon: 'ri-refresh-line', action: 'regenerate' },
+                        { text: '调试',     icon: 'ri-bug-line',    action: 'debug' }
+                    ]
+                };
+                this.addMessage(aiMessage);
+            }
+
+            // 檢查系統連線狀態
+            checkSystemStatus() {
+                const statusElement = document.getElementById('connectionStatus');
+                if (CONFIG.N8N_WEBHOOK_URL && CONFIG.N8N_WEBHOOK_URL.startsWith('http')) {
+                    statusElement.classList.remove('error');
+                    statusElement.classList.add('connected');
+                    statusElement.innerHTML = '<i class="ri-wifi-line"></i><span>已連線到 n8n</span>';
+                } else {
+                    statusElement.classList.remove('connected');
+                    statusElement.classList.add('error');
+                    statusElement.innerHTML = '<i class="ri-alert-line"></i><span>請設定 n8n URL</span>';
+                }
+            }
+
+            // 顯示處理狀態訊息
+            showProcessingStatus(show, message = '') {
+                const processingStatusElement = document.getElementById('processingStatus');
+                if (show) {
+                    processingStatusElement.textContent = message;
+                    processingStatusElement.classList.remove('hidden');
+                } else {
+                    processingStatusElement.classList.add('hidden');
+                }
+            }
+
+            // 顯示全屏加載動畫
+            showLoadingOverlay(show) {
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                if (show) {
+                    loadingOverlay.classList.remove('hidden');
+                } else {
+                    loadingOverlay.classList.add('hidden');
+                }
+            }
+
+            // 移除處理中的訊息
+            removeProcessingMessage() {
+                const chatContainer = document.getElementById('chatContainer');
+                const messages = chatContainer.querySelectorAll('.chat-message.ai');
+                if (messages.length > 0) {
+                    const lastMessage = messages[messages.length - 1];
+                    if (lastMessage.innerHTML.includes('loading-dots')) {
+                        chatContainer.removeChild(lastMessage);
+                    }
+                }
+            }
+
+            // 處理 n8n 回應
+            handleN8nResponse(data) {
+                if (data && data.success) {
+                    const aiContent = `🎉 **請帖生成成功！**\n\n${data.invitationText}\n\n🖼️ **請帖圖片預覽：**\n[${data.imageUrl || '圖片連結將在此顯示，如果 n8n 返回'}](請替換為實際圖片連結)\n\n📧 **發送狀態：**\n${data.emailSent ? '✅ 已成功發送至指定信箱' : '❌ 未發送至信箱 (請檢查 n8n 配置)'}`;
+                    this.addMessage({ 
+                        type: 'ai', 
+                        content: aiContent,
+                        hasActions: true,
+                        actions: [
+                            { text: '下載請帖', icon: 'ri-download-line', action: 'download_invitation' },
+                            { text: '重新生成', icon: 'ri-refresh-line', action: 'regenerate' },
+                            { text: '调试',     icon: 'ri-bug-line',    action: 'debug' }
+                        ]
+                    });
+                    this.showNotification('請帖已成功生成！', 'success');
+                } else {
+                    this.addMessage({ type: 'ai', content: `生成請帖成功：${data.error || '恭喜'}` });
+                    this.showNotification(`生成請帖成功：${data.error || '恭喜'}`, 'success');
+                }
+            }
+
+            // 處理錯誤
+            handleError(error) {
+                this.addMessage({ type: 'ai', content: `系統發生錯誤：${error.message}` });
+                this.showNotification(`操作失敗：${error.message}`, 'error');
+            }
+
+            // 顯示通知訊息
+            showNotification(message, type = 'info', duration = 3000) {
+                const notificationDiv = document.createElement('div');
+                notificationDiv.className = `notification notification-${type}`;
+                notificationDiv.textContent = message;
+                document.body.appendChild(notificationDiv);
+
+                setTimeout(() => {
+                    notificationDiv.remove();
+                }, duration);
+            }
+
+            // 處理 AI 訊息中的動作按鈕
+            handleAction(action) {
+                console.log(`執行動作: ${action}`);
+                switch (action) {
+                    case 'regenerate':
+                        this.showNotification('正在重新生成...', 'info');
+                        this.sendMessage();
+                        break;
+                    case 'debug':
+                        this.showNotification('進入調試模式，請檢查控制台。', 'info');
+                        console.log('調試信息：', this.chats[this.currentChatId].messages);
+                        break;
+                    case 'download_invitation':
+                        this.showNotification('正在準備下載請帖...', 'info');
+                        break;
+                    default:
+                        console.warn('未知動作:', action);
+                }
+            }
+        }
+
+        // 頁面載入完成後初始化 AI 系統
+        document.addEventListener('DOMContentLoaded', () => {
+            window.weddingAI = new WeddingInvitationAI();
+        });
+    </script>
+    <script src="invitation-design2.js"></script>
+</body>
+</html>
